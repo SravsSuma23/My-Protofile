@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhupada Sravanthi Suma | AI & ML Engineer</title>
+<meta name="description" content="AI & Machine Learning Engineer | Full Stack Developer | Federated Learning Researcher">
+<meta property="og:title" content="Madhupada Sravanthi Suma — AI & ML Engineer">
+<meta property="og:description" content="Passionate AI & ML Engineer with expertise in Federated Learning, Computer Vision, and Full Stack Development.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F172A;
+  --navy2:#1E293B;
+  --navy3:#334155;
+  --purple:#6D28D9;
+  --purple2:#7C3AED;
+  --purple3:#8B5CF6;
+  --gold:#F59E0B;
+  --gold2:#FCD34D;
+  --white:#FFFFFF;
+  --gray:#F8FAFC;
+  --gray2:#E2E8F0;
+  --gray3:#94A3B8;
+  --text:#0F172A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+
+/* LOADING */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-ring{width:64px;height:64px;border:3px solid rgba(109,40,217,.2);border-top:3px solid var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+.loader-text{font-family:'Cormorant Garamond',serif;color:var(--white);font-size:1.2rem;margin-top:1.5rem;letter-spacing:.2em;opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SCROLL PROGRESS */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--gold));z-index:9998;transition:width .1s}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease;backdrop-filter:blur(0)}
+nav.scrolled{background:rgba(15,23,42,.92);backdrop-filter:blur(20px);padding:.75rem 2rem;border-bottom:1px solid rgba(109,40,217,.2)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--white);text-decoration:none;font-weight:600;letter-spacing:.05em}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.nav-toggle span{width:24px;height:2px;background:var(--white);transition:all .3s}
+
+/* PARTICLES CANVAS */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.35}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,#1a0a2e 50%,#0d1b2a 100%);position:relative;display:flex;align-items:center;overflow:hidden;padding:6rem 2rem 4rem}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at center,rgba(109,40,217,.15) 0%,transparent 60%);animation:pulse 8s ease infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.hero-grid{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-photo-wrap{display:flex;flex-direction:column;align-items:center;gap:2rem}
+.photo-container{position:relative;width:320px;height:380px;display:flex;align-items:center;justify-content:center}
+.profile-decorations{position:absolute;inset:0;z-index:0;pointer-events:none}
+.orange-circle{position:absolute;top:10px;left:10px;width:140px;height:140px;background:linear-gradient(135deg, #E67E22, #D35400);border-radius:50%;opacity:0.9}
+.concentric-ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,0.08);transform:translate(-50%, -50%);top:50%;left:50%}
+.ring-1{width:240px;height:240px;border-color:rgba(255,255,255,0.05)}
+.ring-2{width:290px;height:290px;border-color:rgba(255,255,255,0.08)}
+.ring-3{width:340px;height:340px;border-color:rgba(255,255,255,0.12)}
+.ring-4{width:390px;height:390px;border-color:rgba(255,255,255,0.06)}
+.photo-cutout{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(2px -2px 0 #fff) drop-shadow(-2px 2px 0 #fff);transition:transform 0.3s ease}
+.photo-cutout:hover{transform:scale(1.03)}
+.hero-social{display:flex;gap:1rem}
+.social-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:var(--white);text-decoration:none;font-size:1rem;transition:all .3s;cursor:pointer}
+.social-btn:hover{background:var(--purple);border-color:var(--purple);transform:translateY(-2px)}
+
+.hero-content{color:var(--white)}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(109,40,217,.2);border:1px solid rgba(109,40,217,.4);border-radius:2rem;padding:.4rem 1rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--purple3);margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.05;font-weight:700;margin-bottom:.75rem}
+.hero-name span{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title{font-size:clamp(.85rem,1.5vw,1rem);color:rgba(255,255,255,.6);letter-spacing:.05em;margin-bottom:1.5rem;line-height:1.6}
+#typed-text{color:var(--purple3);font-weight:500}
+.cursor{animation:blink 1s step-end infinite;color:var(--gold)}
+.hero-desc{font-size:.95rem;color:rgba(255,255,255,.7);line-height:1.9;margin-bottom:2.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem}
+.btn-primary{padding:.85rem 2rem;background:linear-gradient(135deg,var(--purple),var(--purple2));color:var(--white);border:none;border-radius:.5rem;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s;letter-spacing:.03em}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(109,40,217,.4)}
+.btn-secondary{padding:.85rem 2rem;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.25);border-radius:.5rem;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s}
+.btn-secondary:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.btn-gold{padding:.85rem 2rem;background:linear-gradient(135deg,var(--gold),#E67E22);color:var(--navy);border:none;border-radius:.5rem;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.4)}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:.75rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--navy);margin-bottom:1rem;line-height:1.15}
+.section-divider{width:60px;height:3px;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:2px;margin-bottom:3rem}
+
+/* ABOUT */
+.about{background:var(--gray)}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3.5rem;align-items:start}
+.about-card{background:var(--white);border-radius:1.5rem;padding:2.5rem;box-shadow:0 4px 24px rgba(0,0,0,.06);border:1px solid var(--gray2)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.info-item{display:flex;flex-direction:column;gap:.25rem}
+.info-item label{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gray3);font-weight:600}
+.info-item a,.info-item span{font-size:.9rem;color:var(--navy);font-weight:500;text-decoration:none;transition:color .2s}
+.info-item a:hover{color:var(--purple)}
+.about-summary{font-size:.95rem;line-height:1.9;color:#475569;margin-top:1.5rem}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.stat-card{background:var(--white);border-radius:1.25rem;padding:1.75rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid var(--gray2);transition:all .3s;cursor:default}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(109,40,217,.12);border-color:rgba(109,40,217,.2)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,var(--purple),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.stat-label{font-size:.8rem;color:var(--gray3);margin-top:.5rem;text-transform:uppercase;letter-spacing:.08em}
+
+/* EDUCATION */
+.edu-timeline{position:relative;padding-left:2.5rem}
+.edu-timeline::before{content:'';position:absolute;left:1rem;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--purple),var(--gold),transparent)}
+.edu-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-20px);transition:all .6s ease}
+.edu-item.visible{opacity:1;transform:none}
+.edu-dot{position:absolute;left:-2rem;top:.5rem;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--gold));box-shadow:0 0 0 4px rgba(109,40,217,.15)}
+.edu-card{background:var(--white);border-radius:1.25rem;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid var(--gray2);transition:all .3s}
+.edu-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(109,40,217,.1);border-color:rgba(109,40,217,.2)}
+.edu-period{font-size:.75rem;color:var(--purple);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+.edu-degree{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--navy);margin-bottom:.25rem}
+.edu-school{font-size:.9rem;color:var(--gray3);margin-bottom:.75rem}
+
+/* SKILLS */
+.skills{background:var(--gray)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.skill-cat{background:var(--white);border-radius:1.5rem;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid var(--gray2);transition:all .3s}
+.skill-cat:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(109,40,217,.1)}
+.skill-cat-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--purple),var(--purple2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.25rem}
+.skill-cat-title{font-weight:600;color:var(--navy);margin-bottom:1.25rem;font-size:.95rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-tag{padding:.35rem .85rem;background:var(--gray);border:1px solid var(--gray2);border-radius:2rem;font-size:.78rem;color:#475569;font-weight:500;transition:all .3s}
+.skill-tag:hover{background:rgba(109,40,217,.08);border-color:rgba(109,40,217,.3);color:var(--purple)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem}
+.project-card{background:var(--white);border-radius:1.5rem;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07);border:1px solid var(--gray2);transition:all .35s;display:flex;flex-direction:column}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(109,40,217,.12);border-color:rgba(109,40,217,.25)}
+.project-banner{height:140px;background:linear-gradient(135deg,var(--navy),var(--navy2));position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.project-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(109,40,217,.3),rgba(245,158,11,.2))}
+.project-banner-icon{font-size:3rem;position:relative;z-index:1}
+.project-body{padding:1.75rem;flex:1;display:flex;flex-direction:column}
+.project-title{font-weight:700;font-size:1rem;color:var(--navy);margin-bottom:.75rem;line-height:1.4}
+.project-desc{font-size:.85rem;color:#64748B;line-height:1.75;flex:1;margin-bottom:1.25rem}
+.project-tech{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+.tech-chip{padding:.25rem .65rem;background:rgba(109,40,217,.08);border:1px solid rgba(109,40,217,.2);border-radius:1rem;font-size:.72rem;color:var(--purple);font-weight:500}
+.project-footer{display:flex;align-items:center;justify-content:space-between}
+.project-badge{font-size:.72rem;color:var(--gold);font-weight:600;background:rgba(245,158,11,.1);padding:.25rem .65rem;border-radius:1rem;border:1px solid rgba(245,158,11,.25)}
+.project-link{padding:.5rem 1.25rem;background:var(--navy);color:var(--white);border:none;border-radius:.5rem;font-size:.8rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all .3s}
+.project-link:hover{background:var(--purple)}
+
+/* RESEARCH */
+.research{background:var(--gray)}
+.research-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.research-card{background:var(--white);border-radius:1.25rem;padding:1.75rem;box-shadow:0 4px 16px rgba(0,0,0,.06);border:1px solid var(--gray2);transition:all .3s;position:relative;overflow:hidden}
+.research-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--gold))}
+.research-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(109,40,217,.1)}
+.research-icon{font-size:2rem;margin-bottom:1rem}
+.research-title{font-weight:700;color:var(--navy);margin-bottom:.5rem;font-size:.95rem}
+.research-desc{font-size:.83rem;color:#64748B;line-height:1.7}
+
+/* CERTIFICATIONS */
+.certs-track{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem}
+.cert-card{background:var(--white);border-radius:1.25rem;padding:1.75rem;box-shadow:0 4px 16px rgba(0,0,0,.06);border:1px solid var(--gray2);transition:all .3s;position:relative}
+.cert-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(109,40,217,.1);border-color:rgba(109,40,217,.2)}
+.cert-ribbon{position:absolute;top:1.25rem;right:1.25rem;background:linear-gradient(135deg,var(--gold),#E67E22);color:var(--navy);font-size:.65rem;font-weight:700;padding:.2rem .6rem;border-radius:1rem;text-transform:uppercase;letter-spacing:.05em}
+.cert-icon{font-size:2.25rem;margin-bottom:1rem}
+.cert-name{font-weight:700;color:var(--navy);margin-bottom:.35rem;font-size:.95rem;padding-right:4rem}
+.cert-issuer{font-size:.82rem;color:var(--purple);font-weight:500}
+
+/* EXPERIENCE */
+.exp-item{background:var(--white);border-radius:1.5rem;padding:2rem 2.5rem;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid var(--gray2);margin-bottom:1.5rem;border-left:4px solid var(--purple);transition:all .3s}
+.exp-item:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(109,40,217,.1)}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem}
+.exp-role{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--navy)}
+.exp-period{font-size:.8rem;color:var(--purple);font-weight:600;background:rgba(109,40,217,.08);padding:.35rem .85rem;border-radius:1rem;border:1px solid rgba(109,40,217,.15)}
+.exp-company{font-size:.9rem;color:var(--gray3);margin-bottom:1rem;font-weight:500}
+.exp-tasks{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.exp-tasks li{font-size:.88rem;color:#475569;line-height:1.7;padding-left:1.25rem;position:relative}
+.exp-tasks li::before{content:'◆';position:absolute;left:0;color:var(--gold);font-size:.5rem;top:.4rem}
+
+/* ACHIEVEMENTS */
+.achievements{background:var(--gray)}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.ach-card{background:var(--white);border-radius:1.25rem;padding:1.75rem;box-shadow:0 4px 16px rgba(0,0,0,.06);border:1px solid var(--gray2);transition:all .3s;display:flex;gap:1.25rem;align-items:flex-start}
+.ach-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(109,40,217,.1)}
+.ach-icon-wrap{width:48px;height:48px;flex-shrink:0;background:linear-gradient(135deg,var(--purple),var(--gold));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.ach-content{}
+.ach-title{font-weight:700;color:var(--navy);margin-bottom:.35rem;font-size:.92rem}
+.ach-desc{font-size:.82rem;color:#64748B;line-height:1.65}
+
+/* CONTACT */
+.contact{background:linear-gradient(135deg,var(--navy) 0%,#1a0a2e 100%);color:var(--white)}
+.contact .section-title{color:var(--white)}
+.contact .section-label{color:var(--purple3)}
+.contact-grid{max-width:650px;margin:0 auto;display:flex;flex-direction:column;gap:1.25rem}
+.contact-info{display:flex;flex-direction:column;gap:1.25rem}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:1rem;transition:all .3s;cursor:pointer;text-decoration:none}
+.contact-item:hover{background:rgba(109,40,217,.2);border-color:rgba(109,40,217,.4);transform:translateX(6px)}
+.contact-item-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--purple),var(--purple2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.contact-item-text{display:flex;flex-direction:column;gap:.2rem}
+.contact-item-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);font-weight:600}
+.contact-item-val{font-size:.9rem;color:var(--white);font-weight:500}
+.contact-form{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:1.5rem;padding:2.5rem;backdrop-filter:blur(10px)}
+.form-group{margin-bottom:1.5rem}
+.form-group label{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.6);font-weight:600;margin-bottom:.6rem}
+.form-group input,.form-group textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:.75rem;padding:.9rem 1.25rem;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:all .3s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--purple3);background:rgba(109,40,217,.1)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.3)}
+.form-group textarea{min-height:120px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* FOOTER */
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 2rem;text-align:center}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--white);margin-bottom:.5rem;font-weight:600}
+.footer-brand span{color:var(--gold)}
+.footer-tagline{font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:1.5rem}
+.footer-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.footer-link{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);text-decoration:none;font-size:1rem;transition:all .3s}
+.footer-link:hover{background:var(--purple);color:var(--white);transform:translateY(-2px)}
+.footer-copy{margin-top:1.5rem;font-size:.78rem;color:rgba(255,255,255,.3)}
+
+/* FLOATING BUTTONS */
+.fab-group{position:fixed;right:1.5rem;bottom:1.5rem;display:flex;flex-direction:column;gap:.75rem;z-index:200}
+.fab{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:all .3s;text-decoration:none;border:none}
+.fab-top{background:linear-gradient(135deg,var(--purple),var(--purple2));color:var(--white)}
+.fab-top:hover{transform:scale(1.1);box-shadow:0 8px 20px rgba(109,40,217,.4)}
+.fab-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:var(--white)}
+.fab-wa:hover{transform:scale(1.1)}
+
+/* MOBILE NAV */
+.mobile-menu{position:fixed;inset:0;background:rgba(15,23,42,.97);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transform:translateX(100%);transition:transform .4s ease}
+.mobile-menu.open{transform:none}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:2rem;color:rgba(255,255,255,.85);text-decoration:none;transition:color .2s}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* AOS */
+[data-aos]{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+[data-aos].aos-visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr;text-align:center;gap:2.5rem}
+  .hero-photo-wrap{order:-1}
+  .photo-container{width:260px;height:310px}
+  .ring-1{width:180px;height:180px}
+  .ring-2{width:220px;height:220px}
+  .ring-3{width:260px;height:260px}
+  .ring-4{width:300px;height:300px}
+  .orange-circle{width:110px;height:110px}
+  .hero-actions{justify-content:center}
+  .hero-social{justify-content:center}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .projects-grid,.skills-grid,.research-grid,.certs-track,.ach-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <p class="loader-text">Initializing Portfolio...</p>
+</div>
+
+<!-- Progress Bar -->
+<div id="progress"></div>
+
+<!-- Particles -->
+<canvas id="particles"></canvas>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <a href="#" class="nav-logo">MS<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-photo-wrap">
+      <div class="photo-container" data-aos>
+        <div class="profile-decorations">
+          <div class="orange-circle"></div>
+          <div class="concentric-ring ring-1"></div>
+          <div class="concentric-ring ring-2"></div>
+          <div class="concentric-ring ring-3"></div>
+          <div class="concentric-ring ring-4"></div>
+        </div>
+        <img id="heroPhoto" class="photo-cutout" src="profile.png" alt="Madhupada Sravanthi Suma" loading="eager">
+      </div>
+      <div class="hero-social">
+        <a class="social-btn" href="https://linkedin.com/in/sravanthi-madhupada-6a0b082b3" target="_blank" title="LinkedIn">💼</a>
+        <a class="social-btn" href="https://github.com/SravsSuma23" target="_blank" title="GitHub">🐙</a>
+        <a class="social-btn" href="mailto:sravssravanthi634@gmail.com" title="Email">✉️</a>
+        <a class="social-btn" href="tel:+919908001182" title="Phone">📞</a>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Available for Opportunities</div>
+      <h1 class="hero-name">Madhupada<br><span>Sravanthi Suma</span></h1>
+      <p class="hero-title">
+        <span id="typed-text"></span><span class="cursor">|</span>
+      </p>
+      <p class="hero-desc">
+        Passionate AI & Machine Learning Engineer specializing in Federated Learning, Computer Vision, and Generative AI. Building intelligent systems that bridge research and real-world impact through innovative, scalable solutions.
+      </p>
+      <div class="hero-actions">
+        <a href="https://drive.google.com/uc?export=download&id=YOUR_RESUME_ID" class="btn-primary" download>
+          ⬇ Download Resume
+        </a>
+        <a href="https://linkedin.com/in/sravanthi-madhupada-6a0b082b3" target="_blank" class="btn-gold">
+          🔗 LinkedIn
+        </a>
+        <a href="#contact" class="btn-secondary">
+          📬 Contact Me
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div>
+        <div class="about-card">
+          <div class="info-grid">
+            <div class="info-item"><label>Name</label><span>Madhupada Sravanthi Suma</span></div>
+            <div class="info-item"><label>Location</label><span>Visakhapatnam, India</span></div>
+            <div class="info-item"><label>Email</label><a href="mailto:sravssravanthi634@gmail.com">sravssravanthi634@gmail.com</a></div>
+            <div class="info-item"><label>Phone</label><a href="tel:+919908001182">+91 99080 01182</a></div>
+            <div class="info-item"><label>LinkedIn</label><a href="https://linkedin.com/in/sravanthi-madhupada-6a0b082b3" target="_blank">@sravanthi-madhupada</a></div>
+            <div class="info-item"><label>GitHub</label><a href="https://github.com/SravsSuma23" target="_blank">@SravsSuma23</a></div>
+          </div>
+          <p class="about-summary">
+            B.Tech undergraduate in Artificial Intelligence & Machine Learning at Amrita Vishwa Vidyapeetham. Driven by a passion to solve complex real-world challenges through cutting-edge AI research and scalable software engineering. My work spans federated learning security, computer vision, generative AI, and full-stack development — combining theoretical depth with hands-on execution.
+          </p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" data-aos>
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-card" data-aos>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat-card" data-aos>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Technical Skills</div>
+        </div>
+        <div class="stat-card" data-aos>
+          <div class="stat-num">4</div>
+          <div class="stat-label">Research Areas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="section-divider"></div>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-period">2023 — Present · Coimbatore</div>
+          <div class="edu-degree">B.Tech — Artificial Intelligence & Machine Learning</div>
+          <div class="edu-school">Amrita Vishwa Vidyapeetham</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem">
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">Deep Learning</span>
+            <span class="skill-tag">Computer Vision</span>
+            <span class="skill-tag">NLP</span>
+            <span class="skill-tag">Federated Learning</span>
+            <span class="skill-tag">Data Structures</span>
+          </div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-period">2019 — 2021 · Visakhapatnam</div>
+          <div class="edu-degree">Higher Secondary Education</div>
+          <div class="edu-school">Sri Chaitanya</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-period">2018 — 2019 · Visakhapatnam</div>
+          <div class="edu-degree">Secondary School Certificate</div>
+          <div class="edu-school">Priyanka's Vidyodaya High School</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-inner">
+    <p class="section-label">Technical Expertise</p>
+    <h2 class="section-title">Skills Dashboard</h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-cat" data-aos>
+        <div class="skill-cat-icon">🐍</div>
+        <div class="skill-cat-title">Programming Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">MATLAB</span>
+        </div>
+      </div>
+      <div class="skill-cat" data-aos>
+        <div class="skill-cat-icon">🤖</div>
+        <div class="skill-cat-title">AI / ML</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">Federated Learning</span>
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">NLP</span>
+          <span class="skill-tag">Generative AI</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">PyTorch</span>
+        </div>
+      </div>
+      <div class="skill-cat" data-aos>
+        <div class="skill-cat-icon">🌐</div>
+        <div class="skill-cat-title">Web Development</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-cat" data-aos>
+        <div class="skill-cat-icon">🗄️</div>
+        <div class="skill-cat-title">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-cat" data-aos>
+        <div class="skill-cat-icon">☁️</div>
+        <div class="skill-cat-title">Cloud & Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure Blob Storage</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">Featured Work</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-divider"></div>
+    <div class="projects-grid">
+      <div class="project-card" data-aos>
+        <div class="project-banner"><div class="project-banner-icon">🎬</div></div>
+        <div class="project-body">
+          <div class="project-title">AI-Powered YouTube Video Synopsis Generator</div>
+          <div class="project-desc">Generates structured summaries, PDFs, PPTs, quizzes, and reports from YouTube videos using AI-based transcript extraction and summarization pipelines.</div>
+          <div class="project-tech">
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">Generative AI</span>
+            <span class="tech-chip">FastAPI</span>
+            <span class="tech-chip">React</span>
+            <span class="tech-chip">PDF/PPT Gen</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">✦ Internship Project</span>
+            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card" data-aos>
+        <div class="project-banner"><div class="project-banner-icon">🔐</div></div>
+        <div class="project-body">
+          <div class="project-title">Post-Quantum NTRU Federated Learning for Credit Card Fraud Detection</div>
+          <div class="project-desc">Privacy-preserving federated learning model with NTRU post-quantum encryption achieving 99% accuracy for fraud detection without centralizing sensitive data.</div>
+          <div class="project-tech">
+            <span class="tech-chip">Federated Learning</span>
+            <span class="tech-chip">NTRU Encryption</span>
+            <span class="tech-chip">PyTorch</span>
+            <span class="tech-chip">AI Security</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">✦ 99% Accuracy</span>
+            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card" data-aos>
+        <div class="project-banner"><div class="project-banner-icon">☀️</div></div>
+        <div class="project-body">
+          <div class="project-title">Federated Fault Classification in Solar Panels</div>
+          <div class="project-desc">SSD-based fault detection and localization in solar panels using federated learning, enabling distributed inference without raw data sharing.</div>
+          <div class="project-tech">
+            <span class="tech-chip">Federated Learning</span>
+            <span class="tech-chip">SSD</span>
+            <span class="tech-chip">Computer Vision</span>
+            <span class="tech-chip">TensorFlow</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">✦ Research</span>
+            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card" data-aos>
+        <div class="project-banner"><div class="project-banner-icon">🍽️</div></div>
+        <div class="project-body">
+          <div class="project-title">Pre-Order Canteen Management System</div>
+          <div class="project-desc">Full-stack web application for multi-canteen management with pre-ordering, UPI payments, real-time order tracking, and role-based access control.</div>
+          <div class="project-tech">
+            <span class="tech-chip">React</span>
+            <span class="tech-chip">Node.js</span>
+            <span class="tech-chip">MongoDB</span>
+            <span class="tech-chip">Express</span>
+            <span class="tech-chip">UPI API</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">✦ Full Stack</span>
+            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card" data-aos>
+        <div class="project-banner"><div class="project-banner-icon">🏥</div></div>
+        <div class="project-body">
+          <div class="project-title">Secure Health Records Management System</div>
+          <div class="project-desc">Cloud-based healthcare data storage with tamper-proof blockchain logging, utilizing Azure Blob Storage and React-Flask stack for HIPAA-compliant records.</div>
+          <div class="project-tech">
+            <span class="tech-chip">React</span>
+            <span class="tech-chip">Flask</span>
+            <span class="tech-chip">Azure Blob</span>
+            <span class="tech-chip">Blockchain</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">✦ Cloud + Security</span>
+            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card" data-aos>
+        <div class="project-banner"><div class="project-banner-icon">🧠</div></div>
+        <div class="project-body">
+          <div class="project-title">LLM Medical Reasoning with Graph Neural Networks</div>
+          <div class="project-desc">Combines GNNs with LLMs to improve medical diagnosis accuracy by grounding reasoning in structured medical knowledge graphs for explainable AI.</div>
+          <div class="project-tech">
+            <span class="tech-chip">GNN</span>
+            <span class="tech-chip">LLM</span>
+            <span class="tech-chip">PyTorch</span>
+            <span class="tech-chip">Medical AI</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">✦ Deep Learning</span>
+            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="section-inner">
+    <p class="section-label">Innovation & Research</p>
+    <h2 class="section-title">Research Areas</h2>
+    <div class="section-divider"></div>
+    <div class="research-grid">
+      <div class="research-card" data-aos>
+        <div class="research-icon">🔒</div>
+        <div class="research-title">Federated Learning & Privacy</div>
+        <div class="research-desc">Privacy-preserving distributed ML with post-quantum cryptography, differential privacy, and secure aggregation protocols.</div>
+      </div>
+      <div class="research-card" data-aos>
+        <div class="research-icon">👁️</div>
+        <div class="research-title">Computer Vision</div>
+        <div class="research-desc">Object detection, fault localization, and image recognition with SSD, YOLO, and CNN architectures for industrial applications.</div>
+      </div>
+      <div class="research-card" data-aos>
+        <div class="research-icon">🛡️</div>
+        <div class="research-title">AI Security</div>
+        <div class="research-desc">Adversarial robustness, model poisoning defense, and encrypted inference systems for trustworthy AI deployments.</div>
+      </div>
+      <div class="research-card" data-aos>
+        <div class="research-icon">✨</div>
+        <div class="research-title">Generative AI</div>
+        <div class="research-desc">LLM fine-tuning, prompt engineering, multi-modal generation, and automated report/content creation pipelines.</div>
+      </div>
+      <div class="research-card" data-aos>
+        <div class="research-icon">💊</div>
+        <div class="research-title">Healthcare AI</div>
+        <div class="research-desc">Medical diagnosis support using GNNs and LLMs, depression detection from NLP, and secure health record systems.</div>
+      </div>
+      <div class="research-card" data-aos>
+        <div class="research-icon">⚡</div>
+        <div class="research-title">Edge Intelligence</div>
+        <div class="research-desc">Deploying ML models on resource-constrained devices with efficient model compression and federated edge inference.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-divider"></div>
+    <div class="certs-track">
+      <div class="cert-card" data-aos><div class="cert-ribbon">✓ Verified</div><div class="cert-icon">🌐</div><div class="cert-name">Full Stack Development</div><div class="cert-issuer">Clove Technologies</div></div>
+      <div class="cert-card" data-aos><div class="cert-ribbon">✓ Verified</div><div class="cert-icon">🔗</div><div class="cert-name">AI Applications Development</div><div class="cert-issuer">Symbiosys Technologies</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section style="background:var(--gray)" id="experience">
+  <div class="section-inner">
+    <p class="section-label">Professional Journey</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-divider"></div>
+    <div class="exp-item" data-aos>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Software Development Intern — AI Applications</div>
+          <div class="exp-company">Symbiosys Technologies · Visakhapatnam</div>
+        </div>
+        <div class="exp-period">May 2026 — Present</div>
+      </div>
+      <ul class="exp-tasks">
+        <li>Developed an AI-powered YouTube Video Synopsis Generator with automated transcript extraction and AI-based summarization</li>
+        <li>Built PDF and PPT report generation pipelines using Python and generative AI APIs</li>
+        <li>Integrated backend APIs with React-based frontend for seamless end-to-end workflow</li>
+        <li>Implemented quiz and structured content generation features for educational use cases</li>
+      </ul>
+    </div>
+    <div class="exp-item" data-aos>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Full Stack Development Intern</div>
+          <div class="exp-company">Clove Technologies Pvt. Ltd. · Visakhapatnam</div>
+        </div>
+        <div class="exp-period">May 2026 — Jun 2026</div>
+      </div>
+      <ul class="exp-tasks">
+        <li>Completed project-based training in Full Stack Development covering frontend, backend, and database integration</li>
+        <li>Worked on real-world application deployment and REST API development with Node.js and Express</li>
+        <li>Gained hands-on experience with React component architecture and state management</li>
+        <li>Collaborated on database design and MongoDB integration for production-ready applications</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <div class="section-inner">
+    <p class="section-label">Recognition & Leadership</p>
+    <h2 class="section-title">Achievements</h2>
+    <div class="section-divider"></div>
+    <div class="ach-grid">
+      <div class="ach-card" data-aos>
+        <div class="ach-icon-wrap">🏆</div>
+        <div class="ach-content">
+          <div class="ach-title">Event Coordinator</div>
+          <div class="ach-desc">Organized First Aid Awareness Camp, Marathon, and Blood Donation Camp at Amrita Vishwa Vidyapeetham, coordinating 200+ participants.</div>
+        </div>
+      </div>
+      <div class="ach-card" data-aos>
+        <div class="ach-icon-wrap">🤖</div>
+        <div class="ach-content">
+          <div class="ach-title">Tech Fair Exhibitor</div>
+          <div class="ach-desc">Presented an Autonomous Navigator project at the university Tech Fair, showcasing real-world robotics applications to faculty and industry visitors.</div>
+        </div>
+      </div>
+      <div class="ach-card" data-aos>
+        <div class="ach-icon-wrap">🔬</div>
+        <div class="ach-content">
+          <div class="ach-title">Research in Federated Learning</div>
+          <div class="ach-desc">Active research contributor in privacy-preserving ML, post-quantum cryptography applied to federated models, and distributed AI systems.</div>
+        </div>
+      </div>
+      <div class="ach-card" data-aos>
+        <div class="ach-icon-wrap">💻</div>
+        <div class="ach-content">
+          <div class="ach-title">Depression Detection NLP Model</div>
+          <div class="ach-desc">Built a Transformer + BiLSTM model with FastText embeddings for depression classification from Reddit posts with explainable predictions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <p class="section-label">Let's Connect</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-divider" style="background:linear-gradient(90deg,var(--purple3),var(--gold))"></div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info">
+          <a class="contact-item" href="tel:+919908001182">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <span class="contact-item-label">Phone</span>
+              <span class="contact-item-val">+91 99080 01182</span>
+            </div>
+          </a>
+          <a class="contact-item" href="mailto:sravssravanthi634@gmail.com">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <span class="contact-item-label">Email</span>
+              <span class="contact-item-val">sravssravanthi634@gmail.com</span>
+            </div>
+          </a>
+          <a class="contact-item" href="https://linkedin.com/in/sravanthi-madhupada-6a0b082b3" target="_blank">
+            <div class="contact-item-icon">💼</div>
+            <div class="contact-item-text">
+              <span class="contact-item-label">LinkedIn</span>
+              <span class="contact-item-val">sravanthi-madhupada</span>
+            </div>
+          </a>
+          <a class="contact-item" href="https://github.com/SravsSuma23" target="_blank">
+            <div class="contact-item-icon">🐙</div>
+            <div class="contact-item-text">
+              <span class="contact-item-label">GitHub</span>
+              <span class="contact-item-val">SravsSuma23</span>
+            </div>
+          </a>
+          <a class="contact-item" href="#" onclick="copyEmail()">
+            <div class="contact-item-icon">📋</div>
+            <div class="contact-item-text">
+              <span class="contact-item-label">Quick Copy</span>
+              <span class="contact-item-val" id="copyLabel">Copy Email Address</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Madhupada <span>Sravanthi Suma</span></div>
+    <div class="footer-tagline">Designed & Developed with ❤️ | AI & ML Engineer</div>
+    <div class="footer-links">
+      <a class="footer-link" href="https://linkedin.com/in/sravanthi-madhupada-6a0b082b3" target="_blank" title="LinkedIn">💼</a>
+      <a class="footer-link" href="https://github.com/SravsSuma23" target="_blank" title="GitHub">🐙</a>
+      <a class="footer-link" href="mailto:sravssravanthi634@gmail.com" title="Email">✉️</a>
+      <a class="footer-link" href="tel:+919908001182" title="Phone">📞</a>
+    </div>
+    <p class="footer-copy">© 2026 Madhupada Sravanthi Suma · All rights reserved · Built with passion for AI & Technology</p>
+  </div>
+</footer>
+
+<!-- FABs -->
+<div class="fab-group">
+  <button class="fab fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+</div>
+
+<script>
+// Embed photo
+
+// Loader
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hide')},900);
+});
+
+// Scroll progress
+window.addEventListener('scroll',()=>{
+  const el=document.getElementById('progress');
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  el.style.width=pct+'%';
+  const nav=document.getElementById('nav');
+  nav.classList.toggle('scrolled',window.scrollY>50);
+  // AOS
+  document.querySelectorAll('[data-aos]').forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.top<window.innerHeight-80)el.classList.add('aos-visible');
+  });
+  // Edu timeline
+  document.querySelectorAll('.edu-item').forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.top<window.innerHeight-60)el.classList.add('visible');
+  });
+});
+
+// Typing effect
+const phrases=['AI & ML Engineer','Federated Learning Researcher','Full Stack Developer','Computer Vision Specialist'];
+let pi=0,ci=0,del=false;
+function type(){
+  const cur=phrases[pi];
+  const el=document.getElementById('typed-text');
+  if(!del){
+    el.textContent=cur.substring(0,ci+1);
+    ci++;
+    if(ci===cur.length){del=true;setTimeout(type,1800);return;}
+  }else{
+    el.textContent=cur.substring(0,ci-1);
+    ci--;
+    if(ci===0){del=false;pi=(pi+1)%phrases.length;}
+  }
+  setTimeout(type,del?60:90);
+}
+setTimeout(type,1200);
+
+// Particles
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();
+window.addEventListener('resize',resize);
+for(let i=0;i<80;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*2+1});
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(109,40,217,.6)';ctx.fill();
+  });
+  pts.forEach((a,i)=>{
+    pts.slice(i+1).forEach(b=>{
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<120){
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(109,40,217,${.4*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke();
+      }
+    });
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// Mobile menu
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open');}
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// Copy email
+function copyEmail(){
+  navigator.clipboard.writeText('sravssravanthi634@gmail.com').then(()=>{
+    const el=document.getElementById('copyLabel');
+    el.textContent='Copied! ✓';
+    setTimeout(()=>{el.textContent='Copy Email Address';},2000);
+  });
+}
+
+// Send email
+function sendEmail(){
+  const n=document.getElementById('cname').value;
+  const e=document.getElementById('cemail').value;
+  const s=document.getElementById('csubject').value;
+  const m=document.getElementById('cmsg').value;
+  if(!n||!e||!m){alert('Please fill all required fields.');return;}
+  window.location.href=`mailto:sravssravanthi634@gmail.com?subject=${encodeURIComponent(s||'Portfolio Inquiry from '+n)}&body=${encodeURIComponent('Name: '+n+'\nEmail: '+e+'\n\n'+m)}`;
+}
+
+// Initial AOS trigger
+setTimeout(()=>{
+  document.querySelectorAll('[data-aos]').forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.top<window.innerHeight-80)el.classList.add('aos-visible');
+  });
+  document.querySelectorAll('.edu-item').forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.top<window.innerHeight-60)el.classList.add('visible');
+  });
+},1100);
+</script>
+</body>
+</html>
