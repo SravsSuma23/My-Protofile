@@ -270,6 +270,28 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
   .nav-toggle{display:flex}
   .projects-grid,.skills-grid,.research-grid,.certs-track,.ach-grid{grid-template-columns:1fr}
 }
+
+/* NEW PROJECTS FILTER & CARD GRADIENT STYLES */
+.projects-filter{display:flex;justify-content:center;gap:.75rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.filter-btn{padding:.5rem 1.25rem;background:var(--white);border:1px solid var(--gray2);border-radius:2rem;font-family:'DM Sans',sans-serif;font-size:.85rem;color:#475569;font-weight:500;cursor:pointer;transition:all .3s}
+.filter-btn.active,.filter-btn:hover{background:var(--purple);color:var(--white);border-color:var(--purple);box-shadow:0 4px 12px rgba(109,40,217,.2)}
+
+/* RESEARCH AREA / INTERESTS */
+.research-interests{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.research-interest-tag{padding:.4rem 1rem;background:var(--white);border:1.5px solid rgba(109,40,217,.15);border-radius:2rem;font-size:.85rem;color:var(--navy);font-weight:600;transition:all .3s}
+.research-interest-tag:hover{background:rgba(109,40,217,.08);border-color:var(--purple);transform:translateY(-2px)}
+
+/* ONGOING RESEARCH HIGHLIGHT */
+.featured-research-card{background:linear-gradient(135deg,#FAF5FF 0%,#F5F3FF 100%);border:1.5px solid rgba(109,40,217,.2);border-radius:1.5rem;padding:2.5rem;box-shadow:0 4px 24px rgba(109,40,217,.04);margin-bottom:2.5rem;position:relative;overflow:hidden}
+.featured-research-card::after{content:'';position:absolute;top:-50%;right:-50%;width:200px;height:200px;background:radial-gradient(circle,rgba(109,40,217,.05) 0%,transparent 70%)}
+.featured-research-badge{display:inline-block;padding:.3rem .8rem;background:rgba(109,40,217,.1);border:1px solid rgba(109,40,217,.25);border-radius:2rem;font-size:.7rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.featured-research-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--navy);margin-bottom:1rem}
+.featured-research-desc{font-size:.9rem;line-height:1.75;color:#475569;margin-bottom:1.5rem}
+.featured-research-points{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem}
+.featured-research-points li{font-size:.85rem;color:#475569;line-height:1.6;padding-left:1.25rem;position:relative}
+.featured-research-points li::before{content:'◆';position:absolute;left:0;color:var(--gold);font-size:.5rem;top:.35rem}
+.featured-research-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(109,40,217,.1);padding-top:1rem;font-size:.8rem;color:var(--gray3)}
+.featured-research-advisor span{font-weight:600;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -341,7 +363,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
         <span id="typed-text"></span><span class="cursor">|</span>
       </p>
       <p class="hero-desc">
-        Passionate AI & Machine Learning Engineer specializing in Federated Learning, Computer Vision, and Generative AI. Building intelligent systems that bridge research and real-world impact through innovative, scalable solutions.
+        Final-year B.Tech Artificial Intelligence & Machine Learning student with hands-on experience developing AI-powered full-stack applications. Passionate about building AI-native applications, exploring agentic AI systems, and implementing scalable, production-ready solutions.
       </p>
       <div class="hero-actions">
         <a href="https://drive.google.com/uc?export=download&id=YOUR_RESUME_ID" class="btn-primary" download>
@@ -376,7 +398,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
             <div class="info-item"><label>GitHub</label><a href="https://github.com/SravsSuma23" target="_blank">@SravsSuma23</a></div>
           </div>
           <p class="about-summary">
-            B.Tech undergraduate in Artificial Intelligence & Machine Learning at Amrita Vishwa Vidyapeetham. Driven by a passion to solve complex real-world challenges through cutting-edge AI research and scalable software engineering. My work spans federated learning security, computer vision, generative AI, and full-stack development — combining theoretical depth with hands-on execution.
+            Final-year B.Tech Artificial Intelligence & Machine Learning student at Amrita Vishwa Vidyapeetham with hands-on experience developing AI-powered full-stack applications. Proficient in Generative AI, NLP, Computer Vision, and scalable backend development, with a strong portfolio of AI-driven projects.
           </p>
         </div>
       </div>
@@ -386,16 +408,16 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
           <div class="stat-label">Projects Completed</div>
         </div>
         <div class="stat-card" data-aos>
-          <div class="stat-num">10+</div>
-          <div class="stat-label">Certifications</div>
+          <div class="stat-num">2</div>
+          <div class="stat-label">Research Works</div>
         </div>
         <div class="stat-card" data-aos>
-          <div class="stat-num">15+</div>
+          <div class="stat-num">20+</div>
           <div class="stat-label">Technical Skills</div>
         </div>
         <div class="stat-card" data-aos>
-          <div class="stat-num">4</div>
-          <div class="stat-label">Research Areas</div>
+          <div class="stat-num">SIH</div>
+          <div class="stat-label">Finalist Team</div>
         </div>
       </div>
     </div>
@@ -457,23 +479,34 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
         <div class="skill-cat-title">Programming Languages</div>
         <div class="skill-tags">
           <span class="skill-tag">Python</span>
-          <span class="skill-tag">Java</span>
           <span class="skill-tag">C</span>
-          <span class="skill-tag">C++</span>
+          <span class="skill-tag">SQL</span>
           <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">MATLAB</span>
         </div>
       </div>
       <div class="skill-cat" data-aos>
         <div class="skill-cat-icon">🤖</div>
-        <div class="skill-cat-title">AI / ML</div>
+        <div class="skill-cat-title">LLM & AI Engineering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Large Language Models (LLMs)</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">OpenAI API</span>
+          <span class="skill-tag">Groq API</span>
+          <span class="skill-tag">Whisper</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">CrewAI</span>
+          <span class="skill-tag">TextGrad</span>
+        </div>
+      </div>
+      <div class="skill-cat" data-aos>
+        <div class="skill-cat-icon">🧠</div>
+        <div class="skill-cat-title">AI / ML Frameworks</div>
         <div class="skill-tags">
           <span class="skill-tag">Machine Learning</span>
           <span class="skill-tag">Deep Learning</span>
           <span class="skill-tag">Federated Learning</span>
           <span class="skill-tag">Computer Vision</span>
-          <span class="skill-tag">NLP</span>
-          <span class="skill-tag">Generative AI</span>
+          <span class="skill-tag">Neural Networks</span>
           <span class="skill-tag">TensorFlow</span>
           <span class="skill-tag">PyTorch</span>
         </div>
@@ -500,17 +533,6 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
           <span class="skill-tag">PostgreSQL</span>
         </div>
       </div>
-      <div class="skill-cat" data-aos>
-        <div class="skill-cat-icon">☁️</div>
-        <div class="skill-cat-title">Cloud & Tools</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Azure Blob Storage</span>
-          <span class="skill-tag">GitHub</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Postman</span>
-          <span class="skill-tag">VS Code</span>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -521,18 +543,97 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
     <p class="section-label">Featured Work</p>
     <h2 class="section-title">Projects</h2>
     <div class="section-divider"></div>
+    
+    <div class="projects-filter" data-aos>
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('ai-llm', this)">Generative AI & Agents</button>
+      <button class="filter-btn" onclick="filterProjects('research-cv', this)">Research & ML</button>
+      <button class="filter-btn" onclick="filterProjects('fullstack', this)">Full-Stack & Systems</button>
+    </div>
+
     <div class="projects-grid">
-      <div class="project-card" data-aos>
-        <div class="project-banner"><div class="project-banner-icon">🎬</div></div>
+      
+      <!-- Project 1 -->
+      <div class="project-card" data-aos data-category="ai-llm">
+        <div class="project-banner">
+          <div class="project-banner-icon">🌿</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Aligned — AI-Powered Green Finance Intelligence Platform</div>
+          <div class="project-desc">
+            An AI-powered green finance platform to evaluate investment proposals using ESG compliance, ROI prediction, and risk assessment. Features a multi-agent system with CrewAI to automate domain-specific analysis across Environmental, Social, Governance, Financial, and Risk dimensions.
+          </div>
+          <ul class="exp-tasks" style="margin-bottom:1rem; padding-left:.5rem; list-style:none;">
+            <li style="font-size:.82rem; color:#64748B; margin-bottom:.5rem;">◆ Built a production-ready RAG architecture using LangChain, LlamaIndex, BGE-Large embeddings, and MongoDB Atlas Vector Search for intelligent document retrieval.</li>
+            <li style="font-size:.82rem; color:#64748B;">◆ Automated real-time ESG data acquisition and optimized inference performance using Groq API and Redis caching for low-latency recommendations.</li>
+          </ul>
+          <div class="project-tech">
+            <span class="tech-chip">CrewAI</span>
+            <span class="tech-chip">LangChain</span>
+            <span class="tech-chip">LlamaIndex</span>
+            <span class="tech-chip">MongoDB Vector Search</span>
+            <span class="tech-chip">BGE-Large</span>
+            <span class="tech-chip">Groq API</span>
+            <span class="tech-chip">Redis</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">✦ CrewAI Agents</span>
+            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card" data-aos data-category="research-cv">
+        <div class="project-banner">
+          <div class="project-banner-icon">🧬</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Enhancing LLM Medical Reasoning using Graph Neural Networks</div>
+          <div class="project-desc">
+            A hybrid AI framework integrating Graph Neural Networks (GINs) with BioMistral-7B to improve medical diagnosis using structured medical knowledge graphs and optimized prompting.
+          </div>
+          <ul class="exp-tasks" style="margin-bottom:1rem; padding-left:.5rem; list-style:none;">
+            <li style="font-size:.82rem; color:#64748B; margin-bottom:.5rem;">◆ Built reasoning pipeline extracting clinical concepts via QuickUMLS, generating SAPBERT embeddings, and ranking disease pathways on SNOMED CT graphs.</li>
+            <li style="font-size:.82rem; color:#64748B;">◆ Implemented Metropolis–Hastings Prompt Optimization (MHLP) with TextGrad, achieving 98% accuracy and reducing hallucinations.</li>
+          </ul>
+          <div class="project-tech">
+            <span class="tech-chip">GIN</span>
+            <span class="tech-chip">BioMistral-7B</span>
+            <span class="tech-chip">QuickUMLS</span>
+            <span class="tech-chip">SAPBERT</span>
+            <span class="tech-chip">TextGrad</span>
+            <span class="tech-chip">MHLP</span>
+            <span class="tech-chip">4-bit Quantization</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">✦ 98% Accuracy</span>
+            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card" data-aos data-category="ai-llm">
+        <div class="project-banner">
+          <div class="project-banner-icon">🎬</div>
+        </div>
         <div class="project-body">
           <div class="project-title">AI-Powered YouTube Video Synopsis Generator</div>
-          <div class="project-desc">Generates structured summaries, PDFs, PPTs, quizzes, and reports from YouTube videos using AI-based transcript extraction and summarization pipelines.</div>
+          <div class="project-desc">
+            Full-stack AI web application generating structured video summaries, study notes, quizzes, assignments, and downloadable PDF/PPT reports from YouTube videos using LLMs.
+          </div>
+          <ul class="exp-tasks" style="margin-bottom:1rem; padding-left:.5rem; list-style:none;">
+            <li style="font-size:.82rem; color:#64748B; margin-bottom:.5rem;">◆ Engineered a backend using FastAPI, implementing JWT authentication, REST APIs, and Whisper speech-to-text fallback.</li>
+            <li style="font-size:.82rem; color:#64748B;">◆ Integrated Groq and OpenAI APIs with MongoDB Atlas for an adaptive content generation pipeline based on user performance.</li>
+          </ul>
           <div class="project-tech">
-            <span class="tech-chip">Python</span>
-            <span class="tech-chip">Generative AI</span>
             <span class="tech-chip">FastAPI</span>
             <span class="tech-chip">React</span>
-            <span class="tech-chip">PDF/PPT Gen</span>
+            <span class="tech-chip">Whisper</span>
+            <span class="tech-chip">Groq API</span>
+            <span class="tech-chip">OpenAI API</span>
+            <span class="tech-chip">MongoDB Atlas</span>
           </div>
           <div class="project-footer">
             <span class="project-badge">✦ Internship Project</span>
@@ -540,85 +641,28 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
           </div>
         </div>
       </div>
-      <div class="project-card" data-aos>
-        <div class="project-banner"><div class="project-banner-icon">🔐</div></div>
-        <div class="project-body">
-          <div class="project-title">Post-Quantum NTRU Federated Learning for Credit Card Fraud Detection</div>
-          <div class="project-desc">Privacy-preserving federated learning model with NTRU post-quantum encryption achieving 99% accuracy for fraud detection without centralizing sensitive data.</div>
-          <div class="project-tech">
-            <span class="tech-chip">Federated Learning</span>
-            <span class="tech-chip">NTRU Encryption</span>
-            <span class="tech-chip">PyTorch</span>
-            <span class="tech-chip">AI Security</span>
-          </div>
-          <div class="project-footer">
-            <span class="project-badge">✦ 99% Accuracy</span>
-            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
-          </div>
+
+      <!-- Project 4 -->
+      <div class="project-card" data-aos data-category="research-cv">
+        <div class="project-banner">
+          <div class="project-banner-icon">🩺</div>
         </div>
-      </div>
-      <div class="project-card" data-aos>
-        <div class="project-banner"><div class="project-banner-icon">☀️</div></div>
         <div class="project-body">
-          <div class="project-title">Federated Fault Classification in Solar Panels</div>
-          <div class="project-desc">SSD-based fault detection and localization in solar panels using federated learning, enabling distributed inference without raw data sharing.</div>
+          <div class="project-title">Depression Detection from Social Media Text</div>
+          <div class="project-desc">
+            An NLP-based classification system using transformer-based models to detect signs of depression from social media posts (Reddit dataset of 831K+ posts) for early risk identification.
+          </div>
+          <ul class="exp-tasks" style="margin-bottom:1rem; padding-left:.5rem; list-style:none;">
+            <li style="font-size:.82rem; color:#64748B; margin-bottom:.5rem;">◆ Built an end-to-end NLP pipeline with preprocessing, FastText embeddings, and transformer feature extraction.</li>
+            <li style="font-size:.82rem; color:#64748B;">◆ Fine-tuned a pre-trained BERT model and compared it against BiLSTM, achieving state-of-the-art sequential deep learning classification.</li>
+          </ul>
           <div class="project-tech">
-            <span class="tech-chip">Federated Learning</span>
-            <span class="tech-chip">SSD</span>
-            <span class="tech-chip">Computer Vision</span>
-            <span class="tech-chip">TensorFlow</span>
-          </div>
-          <div class="project-footer">
-            <span class="project-badge">✦ Research</span>
-            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
-          </div>
-        </div>
-      </div>
-      <div class="project-card" data-aos>
-        <div class="project-banner"><div class="project-banner-icon">🍽️</div></div>
-        <div class="project-body">
-          <div class="project-title">Pre-Order Canteen Management System</div>
-          <div class="project-desc">Full-stack web application for multi-canteen management with pre-ordering, UPI payments, real-time order tracking, and role-based access control.</div>
-          <div class="project-tech">
-            <span class="tech-chip">React</span>
-            <span class="tech-chip">Node.js</span>
-            <span class="tech-chip">MongoDB</span>
-            <span class="tech-chip">Express</span>
-            <span class="tech-chip">UPI API</span>
-          </div>
-          <div class="project-footer">
-            <span class="project-badge">✦ Full Stack</span>
-            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
-          </div>
-        </div>
-      </div>
-      <div class="project-card" data-aos>
-        <div class="project-banner"><div class="project-banner-icon">🏥</div></div>
-        <div class="project-body">
-          <div class="project-title">Secure Health Records Management System</div>
-          <div class="project-desc">Cloud-based healthcare data storage with tamper-proof blockchain logging, utilizing Azure Blob Storage and React-Flask stack for HIPAA-compliant records.</div>
-          <div class="project-tech">
-            <span class="tech-chip">React</span>
-            <span class="tech-chip">Flask</span>
-            <span class="tech-chip">Azure Blob</span>
-            <span class="tech-chip">Blockchain</span>
-          </div>
-          <div class="project-footer">
-            <span class="project-badge">✦ Cloud + Security</span>
-            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
-          </div>
-        </div>
-      </div>
-      <div class="project-card" data-aos>
-        <div class="project-banner"><div class="project-banner-icon">🧠</div></div>
-        <div class="project-body">
-          <div class="project-title">LLM Medical Reasoning with Graph Neural Networks</div>
-          <div class="project-desc">Combines GNNs with LLMs to improve medical diagnosis accuracy by grounding reasoning in structured medical knowledge graphs for explainable AI.</div>
-          <div class="project-tech">
-            <span class="tech-chip">GNN</span>
-            <span class="tech-chip">LLM</span>
-            <span class="tech-chip">PyTorch</span>
-            <span class="tech-chip">Medical AI</span>
+            <span class="tech-chip">BERT</span>
+            <span class="tech-chip">BiLSTM</span>
+            <span class="tech-chip">FastText</span>
+            <span class="tech-chip">NLP</span>
+            <span class="tech-chip">Transformers</span>
+            <span class="tech-chip">Reddit Dataset</span>
           </div>
           <div class="project-footer">
             <span class="project-badge">✦ Deep Learning</span>
@@ -626,6 +670,35 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
           </div>
         </div>
       </div>
+
+      <!-- Project 5 -->
+      <div class="project-card" data-aos data-category="fullstack">
+        <div class="project-banner">
+          <div class="project-banner-icon">🍽️</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Pre-order Canteen Management System</div>
+          <div class="project-desc">
+            A full-stack multi-tenant canteen management system enabling pre-ordering, UPI payment integration, real-time order tracking, and role-based access control.
+          </div>
+          <ul class="exp-tasks" style="margin-bottom:1rem; padding-left:.5rem; list-style:none;">
+            <li style="font-size:.82rem; color:#64748B; margin-bottom:.5rem;">◆ Designed and implemented RESTful APIs using Flask and MongoDB for user management, order processing, and transaction handling.</li>
+            <li style="font-size:.82rem; color:#64748B;">◆ Built secure authentication mechanisms with responsive dashboards tailored for customers, vendors, and canteen admins.</li>
+          </ul>
+          <div class="project-tech">
+            <span class="tech-chip">React</span>
+            <span class="tech-chip">Flask</span>
+            <span class="tech-chip">MongoDB</span>
+            <span class="tech-chip">UPI API</span>
+            <span class="tech-chip">RESTful API</span>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">✦ Full-Stack Project</span>
+            <a href="https://github.com/SravsSuma23" target="_blank" class="project-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -634,40 +707,39 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
 <section class="research" id="research">
   <div class="section-inner">
     <p class="section-label">Innovation & Research</p>
-    <h2 class="section-title">Research Areas</h2>
+    <h2 class="section-title">Major Research</h2>
     <div class="section-divider"></div>
-    <div class="research-grid">
-      <div class="research-card" data-aos>
-        <div class="research-icon">🔒</div>
-        <div class="research-title">Federated Learning & Privacy</div>
-        <div class="research-desc">Privacy-preserving distributed ML with post-quantum cryptography, differential privacy, and secure aggregation protocols.</div>
-      </div>
-      <div class="research-card" data-aos>
-        <div class="research-icon">👁️</div>
-        <div class="research-title">Computer Vision</div>
-        <div class="research-desc">Object detection, fault localization, and image recognition with SSD, YOLO, and CNN architectures for industrial applications.</div>
-      </div>
-      <div class="research-card" data-aos>
-        <div class="research-icon">🛡️</div>
-        <div class="research-title">AI Security</div>
-        <div class="research-desc">Adversarial robustness, model poisoning defense, and encrypted inference systems for trustworthy AI deployments.</div>
-      </div>
-      <div class="research-card" data-aos>
-        <div class="research-icon">✨</div>
-        <div class="research-title">Generative AI</div>
-        <div class="research-desc">LLM fine-tuning, prompt engineering, multi-modal generation, and automated report/content creation pipelines.</div>
-      </div>
-      <div class="research-card" data-aos>
-        <div class="research-icon">💊</div>
-        <div class="research-title">Healthcare AI</div>
-        <div class="research-desc">Medical diagnosis support using GNNs and LLMs, depression detection from NLP, and secure health record systems.</div>
-      </div>
-      <div class="research-card" data-aos>
-        <div class="research-icon">⚡</div>
-        <div class="research-title">Edge Intelligence</div>
-        <div class="research-desc">Deploying ML models on resource-constrained devices with efficient model compression and federated edge inference.</div>
+    
+    <!-- Ongoing Major Research Project -->
+    <div class="featured-research-card" data-aos>
+      <div class="featured-research-badge">Featured Ongoing Research</div>
+      <h3 class="featured-research-title">Uncertainty-Aware Medical AI System</h3>
+      <p class="featured-research-desc">
+        Developing a cutting-edge, uncertainty-aware medical AI system to reduce incorrect high-severity diagnostic recommendations from Large Language Models (LLMs). This project is focused on enhancing clinical safety and explainability in medical AI deployments.
+      </p>
+      <ul class="featured-research-points">
+        <li><strong>Sparse Autoencoders (SAEs):</strong> Applying SAEs to interpret and extract internal model representations, unlocking the "black box" of LLM clinical reasoning.</li>
+        <li><strong>Uncertainty Estimation:</strong> Implementing uncertainty estimation techniques (e.g. entropy, self-consistency) to dynamically detect and flag low-confidence clinical recommendations.</li>
+        <li><strong>Dataset Validation:</strong> Benchmarking models on the DDXPlus medical diagnosis dataset using severity-based metrics.</li>
+      </ul>
+      <div class="featured-research-meta">
+        <div class="featured-research-advisor">Advisor: <span>Dr. Neethu Mohan</span></div>
+        <div class="featured-research-status">Status: <span>Active Research Project</span></div>
       </div>
     </div>
+
+    <!-- Research Interests -->
+    <div style="margin-top:2.5rem;" data-aos>
+      <p class="section-label" style="margin-bottom:1rem;">Research Interests</p>
+      <div class="research-interests">
+        <span class="research-interest-tag">Large Language Models (LLMs)</span>
+        <span class="research-interest-tag">Computer Vision</span>
+        <span class="research-interest-tag">Vision Language Models (VLMs)</span>
+        <span class="research-interest-tag">Machine Learning</span>
+        <span class="research-interest-tag">Deep Learning</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -696,13 +768,11 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
           <div class="exp-role">Software Development Intern — AI Applications</div>
           <div class="exp-company">Symbiosys Technologies · Visakhapatnam</div>
         </div>
-        <div class="exp-period">May 2026 — Present</div>
+        <div class="exp-period">May 2026 — July 2026</div>
       </div>
       <ul class="exp-tasks">
-        <li>Developed an AI-powered YouTube Video Synopsis Generator with automated transcript extraction and AI-based summarization</li>
-        <li>Built PDF and PPT report generation pipelines using Python and generative AI APIs</li>
-        <li>Integrated backend APIs with React-based frontend for seamless end-to-end workflow</li>
-        <li>Implemented quiz and structured content generation features for educational use cases</li>
+        <li>Developed an AI-powered YouTube Video Synopsis Generator with automated transcript extraction, AI-based summarization, and PDF/PPT report generation.</li>
+        <li>Built and integrated scalable FastAPI endpoints with a React-based frontend for seamless end-to-end user workflows.</li>
       </ul>
     </div>
     <div class="exp-item" data-aos>
@@ -711,13 +781,10 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
           <div class="exp-role">Full Stack Development Intern</div>
           <div class="exp-company">Clove Technologies Pvt. Ltd. · Visakhapatnam</div>
         </div>
-        <div class="exp-period">May 2026 — Jun 2026</div>
+        <div class="exp-period">May 2026 — June 2026</div>
       </div>
       <ul class="exp-tasks">
-        <li>Completed project-based training in Full Stack Development covering frontend, backend, and database integration</li>
-        <li>Worked on real-world application deployment and REST API development with Node.js and Express</li>
-        <li>Gained hands-on experience with React component architecture and state management</li>
-        <li>Collaborated on database design and MongoDB integration for production-ready applications</li>
+        <li>Completed project-based training in Full Stack Development, working on frontend, backend, database integration, and application deployment.</li>
       </ul>
     </div>
   </div>
@@ -727,8 +794,18 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
 <section class="achievements" id="achievements">
   <div class="section-inner">
     <p class="section-label">Recognition & Leadership</p>
-    <h2 class="section-title">Achievements</h2>
+    <h2 class="section-title">Achievements & Awards</h2>
     <div class="section-divider"></div>
+    
+    <!-- Smart India Hackathon Highlight -->
+    <div class="featured-research-card" style="background:linear-gradient(135deg,#FFFBEB 0%,#FFF8E1 100%); border:1.5px solid rgba(245,158,11,.3); margin-bottom:2rem;" data-aos>
+      <div class="featured-research-badge" style="background:rgba(245,158,11,.15); color:#D35400; border-color:rgba(245,158,11,.3);">Hackathon Finalist</div>
+      <h3 class="featured-research-title">Smart India Hackathon (SIH)</h3>
+      <p class="featured-research-desc" style="margin-bottom:0;">
+        Selected among the top campus teams to represent the university at the national stage in the <strong>Smart India Hackathon (SIH)</strong> for developing an innovative AI-based solution.
+      </p>
+    </div>
+
     <div class="ach-grid">
       <div class="ach-card" data-aos>
         <div class="ach-icon-wrap">🏆</div>
@@ -740,22 +817,8 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
       <div class="ach-card" data-aos>
         <div class="ach-icon-wrap">🤖</div>
         <div class="ach-content">
-          <div class="ach-title">Tech Fair Exhibitor</div>
-          <div class="ach-desc">Presented an Autonomous Navigator project at the university Tech Fair, showcasing real-world robotics applications to faculty and industry visitors.</div>
-        </div>
-      </div>
-      <div class="ach-card" data-aos>
-        <div class="ach-icon-wrap">🔬</div>
-        <div class="ach-content">
-          <div class="ach-title">Research in Federated Learning</div>
-          <div class="ach-desc">Active research contributor in privacy-preserving ML, post-quantum cryptography applied to federated models, and distributed AI systems.</div>
-        </div>
-      </div>
-      <div class="ach-card" data-aos>
-        <div class="ach-icon-wrap">💻</div>
-        <div class="ach-content">
-          <div class="ach-title">Depression Detection NLP Model</div>
-          <div class="ach-desc">Built a Transformer + BiLSTM model with FastText embeddings for depression classification from Reddit posts with explainable predictions.</div>
+          <div class="ach-title">Exhibitor Coordinator — Tech Fair</div>
+          <div class="ach-desc">Presented an Autonomous Navigator project at the university Tech Fair, showcasing real-world robotics and automation applications to faculty and industry experts.</div>
         </div>
       </div>
     </div>
@@ -835,6 +898,30 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding
 <script>
 // Embed photo
 
+// Interactive Projects Filter
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const cards = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    const cardCat = card.getAttribute('data-category');
+    if (cat === 'all' || cardCat === cat) {
+      card.style.display = 'flex';
+      setTimeout(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 50);
+    } else {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(15px)';
+      setTimeout(() => {
+        card.style.display = 'none';
+      }, 300);
+    }
+  });
+}
+
 // Loader
 window.addEventListener('load',()=>{
   setTimeout(()=>{document.getElementById('loader').classList.add('hide')},900);
@@ -860,7 +947,7 @@ window.addEventListener('scroll',()=>{
 });
 
 // Typing effect
-const phrases=['AI & ML Engineer','Federated Learning Researcher','Full Stack Developer','Computer Vision Specialist'];
+const phrases=['Generative AI & LLM Engineer','AI Safety & Alignment Researcher','Agentic Systems Developer','Full-Stack AI Developer'];
 let pi=0,ci=0,del=false;
 function type(){
   const cur=phrases[pi];
